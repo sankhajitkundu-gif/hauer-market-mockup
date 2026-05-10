@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2F2E2E" />
+<meta name="color-scheme" content="light" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Hauer Market" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Hauer Market — Furniture, Accessories & Antique Pieces</title>
+<meta name="description" content="A curated collection of heirloom-quality furniture, reclaimed wood pieces, and storied vintage finds." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232F2E2E'/%3E%3Ctext x='50%25' y='52%25' font-family='Georgia,serif' font-size='34' fill='%23F5EDE2' text-anchor='middle' font-style='italic'%3EH%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232F2E2E'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia,serif' font-size='110' fill='%23F5EDE2' text-anchor='middle' font-style='italic'%3EH%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DESIGN SYSTEM TOKENS — from handover v1.2 §5
+   ============================================================ */
+:root {
+  /* Colour */
+  --c-bg: #FFFFFF;
+  --c-dark: #2F2E2E;
+  --c-cream: #F5EDE2;
+  --c-greige: #D9D2C5;
+  --c-footer: #FAFAFA;
+  --c-button-text: #000000;
+  --c-text: #2F2E2E;
+  --c-muted: #6B665F;
+  --c-border: #E5E1DA;
+  --c-error: #B23A3A;
+
+  /* Typography */
+  --f-display: "Cormorant Garamond", Georgia, serif;
+  --f-heading: "Playfair Display", Georgia, serif;
+  --f-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Spacing */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --s9: 96px; --s10: 120px;
+
+  /* Layout */
+  --max: 1280px;
+  --gutter: 80px;
+
+  /* Total fixed-header height (announce + nav) — referenced by sticky/finishes */
+  --header-h: 116px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --t-fast: 150ms;
+  --t-mid: 250ms;
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: hidden; max-width: 100vw; }
+body {
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(47,46,46,.1);
+}
+img { max-width: 100%; display: block; }
+/* Touch-friendly: minimum 44px touch targets on coarse pointers */
+@media (pointer: coarse) {
+  .icon-btn, .nav a, .btn, .footer ul a {
+    min-height: 44px;
+  }
+  .icon-btn { width: 44px; height: 44px; }
+}
+/* Safe-area insets for notched devices */
+@supports (padding: max(0px)) {
+  .header .nav {
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font: inherit; color: inherit; }
+
+h1, h2, h3, h4 { font-family: var(--f-heading); font-weight: 400; line-height: 1.2; color: var(--c-dark); letter-spacing: -0.005em; }
+.display { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
+
+p { color: var(--c-text); }
+.muted { color: var(--c-muted); }
+.eyebrow { font-family: var(--f-body); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-muted); }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 1024px) { .container { padding: 0 48px; } }
+@media (max-width: 768px) { .container { padding: 0 20px; } }
+
+/* Focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid var(--c-dark);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   BUTTONS — handover §7.1
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 24px;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+  border-radius: 0;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn-primary { background: var(--c-dark); color: var(--c-button-text); }
+.btn-primary:hover { background: #4a4848; }
+.btn-primary:active { transform: scale(.97); }
+.btn-secondary { background: transparent; color: var(--c-dark); border: 1px solid var(--c-dark); }
+.btn-secondary:hover { background: var(--c-dark); color: #fff; }
+.btn-tertiary { padding: 0; height: auto; color: var(--c-dark); border-bottom: 1px solid currentColor; }
+.btn-tertiary:hover { color: var(--c-muted); }
+.btn-block { width: 100%; }
+
+/* ============================================================
+   ANNOUNCEMENT BAR (inside header)
+   ============================================================ */
+.announce {
+  background: var(--c-cream);
+  color: var(--c-dark);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  transition: background 350ms ease, color 350ms ease;
+}
+
+/* ============================================================
+   HEADER + NAV — handover §6.2
+   Header is fixed; transparent while user is over the hero,
+   transitions to opaque white once scrolled past.
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0; z-index: 50;
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-border);
+  transition: background 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+/* Over hero — merge with the image: transparent bg, white text */
+.header.over-hero {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.header.over-hero .announce {
+  background: rgba(0,0,0,.18);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.header.over-hero .nav a,
+.header.over-hero .signin-label,
+.header.over-hero .logo {
+  color: #fff;
+}
+.header.over-hero .logo-tag { color: rgba(255,255,255,.78); }
+.header.over-hero .icon-btn { color: #fff; }
+.header.over-hero .icon-btn svg { color: #fff; }
+.header.over-hero .icon-btn:hover { background: rgba(255,255,255,.15); }
+.header.over-hero .cart-badge { background: #fff; color: var(--c-dark); }
+
+/* When the mega menu is open (hover or tap) the header forces opaque so the dropdown reads cleanly.
+   Modern browsers use :has(); .mega-open is a JS-toggled fallback class for older browsers and touch. */
+.header.over-hero:has(.has-mega:hover),
+.header.over-hero.mega-open {
+  background: var(--c-bg);
+  border-bottom-color: var(--c-border);
+}
+.header.over-hero:has(.has-mega:hover) .announce,
+.header.over-hero.mega-open .announce {
+  background: var(--c-cream);
+  color: var(--c-dark);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.header.over-hero:has(.has-mega:hover) .nav a,
+.header.over-hero:has(.has-mega:hover) .signin-label,
+.header.over-hero:has(.has-mega:hover) .logo,
+.header.over-hero.mega-open .nav a,
+.header.over-hero.mega-open .signin-label,
+.header.over-hero.mega-open .logo {
+  color: var(--c-dark);
+}
+.header.over-hero:has(.has-mega:hover) .logo-tag,
+.header.over-hero.mega-open .logo-tag { color: var(--c-muted); }
+.header.over-hero:has(.has-mega:hover) .icon-btn,
+.header.over-hero.mega-open .icon-btn { color: var(--c-dark); }
+.header.over-hero:has(.has-mega:hover) .icon-btn svg,
+.header.over-hero.mega-open .icon-btn svg { color: var(--c-dark); }
+.header.over-hero:has(.has-mega:hover) .cart-badge,
+.header.over-hero.mega-open .cart-badge { background: var(--c-dark); color: #fff; }
+
+/* Hero spans full viewport width and slides under the fixed header */
+.hero { margin-top: 0; }
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 80px;
+  padding: 0 var(--gutter);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.nav-left, .nav-right {
+  display: flex; align-items: center; gap: 28px;
+}
+.nav-right { justify-content: flex-end; }
+.nav a {
+  font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--c-dark);
+  position: relative;
+  padding: 8px 0;
+  transition: color var(--t-fast) var(--ease);
+}
+.nav a:hover { color: var(--c-muted); }
+.logo {
+  font-family: var(--f-display);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  color: var(--c-dark);
+}
+.logo-tag {
+  display: block;
+  font-family: var(--f-body);
+  font-size: 9px; letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-top: 2px;
+  text-align: center;
+}
+.nav-icons {
+  display: flex; gap: 14px; align-items: center;
+}
+.icon-btn {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--c-dark);
+  border-radius: 0;
+  transition: background var(--t-fast) var(--ease);
+}
+.icon-btn:hover { background: var(--c-cream); }
+.icon-btn svg { width: 20px; height: 20px; }
+.cart-badge {
+  position: absolute;
+  top: 6px; right: 4px;
+  min-width: 16px; height: 16px;
+  background: var(--c-dark);
+  color: #fff;
+  font-size: 10px; font-weight: 500;
+  border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+}
+.icon-btn { position: relative; }
+
+/* Sign-in button keeps the icon and shows a text label on desktop */
+.signin-btn { width: auto; padding: 0 12px; gap: var(--s2); }
+.signin-btn .signin-label {
+  font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-left: 6px;
+}
+@media (max-width: 1024px) {
+  .signin-btn { padding: 0; }
+  .signin-btn .signin-label { display: none; }
+}
+
+.hamburger { display: none; }
+.cart-mobile { display: none; }
+
+/* ============================================================
+   MOBILE DRAWER
+   ============================================================ */
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: min(85vw, 380px);
+  background: #fff;
+  z-index: 200;
+  transform: translateX(-100%);
+  transition: transform 350ms var(--ease);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--s5);
+  border-bottom: 1px solid var(--c-border);
+}
+.drawer-head .logo { font-size: 22px; }
+.drawer-body { padding: var(--s5); flex: 1; }
+.drawer-section { margin-bottom: var(--s6); }
+.drawer-section h4 {
+  font-family: var(--f-body);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: var(--s4);
+}
+.drawer-section ul { list-style: none; display: grid; gap: var(--s2); }
+.drawer-section a {
+  display: block;
+  font-family: var(--f-heading);
+  font-size: 18px;
+  color: var(--c-dark);
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+}
+.drawer-section a:hover, .drawer-section a:focus { color: var(--c-muted); }
+.drawer-utility {
+  border-top: 1px solid var(--c-border);
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s3);
+}
+.drawer-utility .btn { width: 100%; }
+.drawer details {
+  border-bottom: 1px solid var(--c-border);
+  padding: 8px 0;
+}
+.drawer details summary {
+  list-style: none;
+  font-family: var(--f-heading);
+  font-size: 18px;
+  padding: 10px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+}
+.drawer details summary::-webkit-details-marker { display: none; }
+.drawer details summary::after {
+  content: "+";
+  font-size: 22px;
+  color: var(--c-muted);
+  transition: transform 250ms var(--ease);
+}
+.drawer details[open] summary::after { content: "−"; }
+.drawer details ul {
+  padding: 0 0 var(--s3) var(--s4);
+  display: grid; gap: 4px;
+}
+.drawer details ul a {
+  font-family: var(--f-body);
+  font-size: 15px;
+  padding: 6px 0;
+}
+
+/* Mega menu — opens on hover with a 200ms delay-out so hover survives traversal to a category */
+.has-mega { position: relative; }
+.mega-trigger { cursor: pointer; padding-bottom: 8px; }
+.mega {
+  position: absolute;
+  left: 0; right: 0;
+  /* Sit flush against the bottom of the header (which is the parent .nav) */
+  top: 100%;
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  padding: var(--s8) var(--gutter);
+  display: none;
+  z-index: 40;
+}
+/* Mega menu anchors to the header (fixed) — sits flush below the nav row */
+.header .has-mega .mega {
+  position: fixed;
+  left: 0; right: 0;
+  top: var(--header-h);
+  max-height: calc(100vh - var(--header-h));
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+}
+/* Open state — keep open on hover of either the trigger OR the panel */
+.mega.open, .has-mega:hover .mega, .mega:hover { display: block; }
+/* Bridge: extend the trigger's hover hit-area downward so cursor can travel into the panel without losing hover */
+.has-mega::after {
+  content: "";
+  position: absolute;
+  left: -16px; right: -16px;
+  top: 100%;
+  height: 16px;
+  pointer-events: auto;
+}
+.has-mega:not(:hover)::after { pointer-events: none; }
+.mega-grid {
+  max-width: var(--max); margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.4fr;
+  gap: var(--s7);
+}
+@media (max-width: 1100px) {
+  .mega-grid { grid-template-columns: 1fr 1fr 1.4fr; }
+  .mega-col-3 { display: none; }
+}
+.mega h4 {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: var(--s5);
+}
+.mega h4 + h4 { margin-top: var(--s6); }
+.mega-list { list-style: none; display: grid; gap: var(--s2); }
+.mega-list a {
+  font-family: var(--f-heading);
+  font-size: 17px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-dark);
+  padding: 4px 0;
+}
+.mega-list a:hover { color: var(--c-muted); }
+.mega-list .all-link {
+  font-family: var(--f-body);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-top: var(--s2);
+}
+.mega-promo {
+  position: relative; aspect-ratio: 5/4; overflow: hidden;
+}
+.mega-promo img { width: 100%; height: 100%; object-fit: cover; }
+.mega-promo-content {
+  position: absolute; inset: auto 0 0 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55), transparent 70%);
+  color: #fff;
+  padding: var(--s7) var(--s5) var(--s5);
+}
+.mega-promo h3 { color: #fff; font-size: 28px; }
+.mega-promo .btn { margin-top: var(--s4); }
+
+/* ============================================================
+   HERO SLIDESHOW — handover §6.3 step 1
+   ============================================================ */
+.hero {
+  position: relative;
+  height: clamp(560px, 72vh, 760px);
+  overflow: hidden;
+  background: var(--c-greige);
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.32) 0%, rgba(0,0,0,.05) 50%, transparent 100%);
+}
+.hero-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.hero-content {
+  position: absolute; inset: 0;
+  display: grid; align-items: center;
+  z-index: 2;
+}
+.hero-content .container { width: 100%; }
+.hero-text { max-width: 620px; color: #fff; }
+.hero-text .eyebrow { color: rgba(255,255,255,.85); margin-bottom: var(--s4); }
+.hero-text h1 {
+  font-family: var(--f-display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.92);
+  margin-top: var(--s5);
+  max-width: 480px;
+}
+.hero-text .btn { margin-top: var(--s7); background: #fff; color: var(--c-button-text); }
+.hero-text .btn:hover { background: var(--c-cream); }
+
+.hero-controls {
+  position: absolute; bottom: 32px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 10px;
+  z-index: 3;
+}
+.hero-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+.hero-dot.active, .hero-dot:hover { background: #fff; }
+
+.hero-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,.85);
+  display: inline-flex; align-items: center; justify-content: center;
+  z-index: 3;
+  transition: background var(--t-fast) var(--ease);
+}
+.hero-arrow:hover { background: #fff; }
+.hero-arrow.prev { left: 24px; }
+.hero-arrow.next { right: 24px; }
+.hero-arrow svg { width: 18px; height: 18px; color: var(--c-dark); }
+
+/* ============================================================
+   BRAND PILLARS STRIP — handover §6.3 step 2
+   ============================================================ */
+.pillars {
+  background: var(--c-cream);
+  padding: var(--s7) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s7);
+  text-align: center;
+}
+.pillar { display: grid; gap: var(--s3); justify-items: center; }
+.pillar svg { width: 32px; height: 32px; color: var(--c-dark); }
+.pillar h4 {
+  font-family: var(--f-heading);
+  font-size: 18px;
+}
+.pillar p { color: var(--c-muted); font-size: 14px; max-width: 280px; }
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section { padding: var(--s10) 0; }
+.section-tight { padding: var(--s9) 0; }
+.section-cream { background: var(--c-cream); }
+.section-greige { background: var(--c-greige); }
+
+.section-head {
+  display: flex; align-items: end; justify-content: space-between;
+  margin-bottom: var(--s8);
+  flex-wrap: wrap;
+  gap: var(--s5);
+}
+.section-head h2 {
+  font-family: var(--f-heading);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 400;
+}
+.section-head .eyebrow { display: block; margin-bottom: var(--s2); }
+.section-head .lead { color: var(--c-muted); max-width: 520px; margin-top: var(--s3); }
+
+/* ============================================================
+   CATEGORY TILES — handover §6.3 step 3 / §7.5
+   ============================================================ */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s5);
+}
+.tile {
+  position: relative; aspect-ratio: 4/5; overflow: hidden;
+  display: block;
+}
+.tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+.tile:hover img { transform: scale(1.04); }
+.tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(47,46,46,.4);
+  transition: background var(--t-mid) var(--ease);
+}
+.tile:hover::after { background: rgba(47,46,46,.25); }
+.tile span {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  z-index: 2;
+  color: #fff;
+  font-family: var(--f-heading);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   PRODUCT GRID — handover §7.4
+   ============================================================ */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s7) var(--s5);
+}
+.product { position: relative; }
+.product-image {
+  aspect-ratio: 1/1; overflow: hidden; position: relative;
+  background: var(--c-cream);
+  margin-bottom: var(--s4);
+}
+.product-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+.product:hover .product-image img { transform: scale(1.04); }
+.product-quickview {
+  position: absolute; inset: auto 0 0 0;
+  background: rgba(255,255,255,.95);
+  padding: var(--s4);
+  text-align: center;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--c-dark);
+  transform: translateY(100%);
+  transition: transform var(--t-mid) var(--ease);
+  cursor: pointer;
+}
+.product:hover .product-quickview { transform: translateY(0); }
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--c-dark); color: #fff;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px;
+  z-index: 2;
+}
+.product h3 {
+  font-family: var(--f-heading);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: var(--s2);
+}
+.product .price {
+  font-size: 14px; color: var(--c-dark);
+}
+.product .price.muted-price { color: var(--c-muted); font-size: 13px; }
+
+/* ============================================================
+   BRAND STORY SECTIONS — handover §6.3 step 5
+   ============================================================ */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s9);
+  align-items: center;
+}
+.story.reverse { direction: rtl; }
+.story.reverse > * { direction: ltr; }
+.story-img {
+  aspect-ratio: 5/4;
+  overflow: hidden;
+  background: var(--c-greige);
+}
+.story-img img { width: 100%; height: 100%; object-fit: cover; }
+.story-content { max-width: 480px; }
+.story-content h2 {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 400;
+  margin-bottom: var(--s4);
+}
+.story-content p { color: var(--c-text); margin-bottom: var(--s5); font-size: 17px; }
+
+/* ============================================================
+   FINISHES — scroll-driven section with sticky image
+   ============================================================ */
+.finishes {
+  position: relative;
+  background: var(--c-cream);
+}
+.finishes-head {
+  text-align: center;
+  padding: var(--s10) var(--s5) var(--s7);
+  max-width: 800px; margin: 0 auto;
+}
+.finishes-head h2 {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+}
+.finishes-head p { color: var(--c-muted); margin-top: var(--s4); }
+
+.finishes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Sticky image stage on the LEFT — full viewport height while panels scroll past */
+.finishes-stage {
+  position: sticky;
+  top: var(--header-h);
+  /* 100vh fallback for older browsers; 100dvh for iOS Safari (excludes URL bar) */
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+  overflow: hidden;
+}
+.finishes-stage-inner {
+  position: absolute; inset: var(--s7);
+  background: var(--c-greige);
+  overflow: hidden;
+}
+.finishes-stage-img {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 700ms var(--ease), transform 1200ms var(--ease);
+}
+.finishes-stage-img.active { opacity: 1; transform: scale(1); }
+.finishes-stage-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Stacked text panels on the RIGHT — each panel is 100vh tall so they map 1:1 to the sticky image */
+.finishes-panels {
+  display: grid;
+}
+.finishes-panel {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  padding: var(--s10) var(--s9);
+  display: grid; align-content: center;
+  border-left: 1px solid var(--c-border);
+  position: relative;
+  transition: opacity 400ms var(--ease);
+  opacity: 0.45;
+}
+.finishes-panel.active { opacity: 1; }
+.finishes-panel .num {
+  font-family: var(--f-body);
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: var(--s3);
+}
+.finishes-panel .eyebrow { display: block; margin-bottom: var(--s3); }
+.finishes-panel h3 {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 4.6vw, 56px);
+  font-weight: 400; line-height: 1.05;
+}
+.finishes-panel p { margin-top: var(--s5); font-size: 17px; max-width: 480px; }
+.finishes-panel .btn { margin-top: var(--s7); justify-self: start; }
+
+@media (max-width: 1024px) {
+  .finishes-grid { grid-template-columns: 1fr; }
+  .finishes-stage { position: static; height: 60vh; }
+  .finishes-stage-inner { inset: 0; }
+  .finishes-panel {
+    min-height: 0;
+    padding: var(--s8) var(--s5);
+    opacity: 1;
+    border-left: none;
+  }
+}
+
+/* ============================================================
+   EDITORIAL DARK BANNER — handover §6.3 step 6
+   ============================================================ */
+.editorial {
+  background: var(--c-dark);
+  color: #fff;
+  padding: var(--s10) 0;
+  text-align: center;
+}
+.editorial h2 {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  color: #fff;
+  max-width: 800px; margin: 0 auto;
+}
+.editorial p {
+  color: rgba(255,255,255,.85);
+  margin-top: var(--s5);
+  max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.editorial .btn { margin-top: var(--s7); background: #fff; color: var(--c-button-text); }
+
+/* ============================================================
+   TRADE TEASER — handover §6.3 step 7
+   ============================================================ */
+.trade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--c-greige);
+}
+.trade-img { aspect-ratio: 16/10; }
+.trade-img img { width: 100%; height: 100%; object-fit: cover; }
+.trade-content {
+  padding: var(--s10) var(--s9);
+  display: grid; align-content: center;
+  max-width: 580px;
+}
+.trade-content h2 {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+}
+.trade-content p { margin-top: var(--s5); }
+.trade-content .btn { margin-top: var(--s7); justify-self: start; }
+
+/* ============================================================
+   STUDIO APPOINTMENT TEASER — handover §6.3 step 8
+   ============================================================ */
+.studio {
+  background: var(--c-cream);
+  padding: var(--s9) 0;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--s9);
+  align-items: center;
+}
+.studio-content h2 {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+}
+.studio-cards {
+  display: grid; gap: var(--s4);
+}
+.studio-card {
+  background: #fff;
+  padding: var(--s5);
+  border: 1px solid var(--c-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s4);
+}
+.studio-card h4 { font-family: var(--f-heading); font-size: 18px; }
+.studio-card p { color: var(--c-muted); font-size: 14px; margin-top: 4px; }
+.studio-card .recommended {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--c-dark);
+  background: var(--c-cream);
+  padding: 3px 8px;
+  display: inline-block; margin-bottom: 6px;
+}
+
+/* ============================================================
+   INSTAGRAM STRIP — handover §6.3 step 9
+   ============================================================ */
+.insta { padding: var(--s9) 0 0; }
+.insta-head { text-align: center; margin-bottom: var(--s7); }
+.insta-head h2 {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 400;
+}
+.insta-head a { display: inline-block; margin-top: var(--s3); color: var(--c-muted); }
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s2);
+}
+.insta-grid a {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  display: block;
+  position: relative;
+}
+.insta-grid img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+.insta-grid a:hover img { transform: scale(1.05); }
+
+/* ============================================================
+   NEWSLETTER — handover §6.3 step 10
+   ============================================================ */
+.newsletter {
+  padding: var(--s10) 0;
+  text-align: center;
+  background: var(--c-bg);
+}
+.newsletter h2 {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+}
+.newsletter p { color: var(--c-muted); margin-top: var(--s4); }
+.newsletter form {
+  margin-top: var(--s7);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s2);
+  max-width: 480px;
+  margin-left: auto; margin-right: auto;
+}
+.newsletter input {
+  height: 48px; padding: 0 16px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  font-size: 14px;
+}
+.newsletter input:focus { outline: 2px solid var(--c-dark); outline-offset: 0; border-color: var(--c-dark); }
+
+/* ============================================================
+   CUSTOMER REGISTRATION MODAL — handover §6.5 + §14.5 Appendix B
+   ============================================================ */
+.register-modal {
+  background: var(--c-cream);
+  max-width: 1100px; width: 100%;
+  max-height: 92vh; overflow: auto;
+  padding: var(--s8) var(--s7);
+  margin: var(--s5) auto;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .register-modal { padding: var(--s7) var(--s5); }
+}
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--s9);
+  align-items: start;
+}
+.register-intro h2 {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 4.6vw, 56px);
+  font-weight: 400;
+}
+.register-intro p { margin-top: var(--s5); }
+.register-intro ul {
+  list-style: none;
+  margin-top: var(--s7);
+  display: grid; gap: var(--s3);
+}
+.register-intro li {
+  font-size: 14px; color: var(--c-muted);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: start;
+}
+.register-intro li::before { content: "—"; color: var(--c-dark); }
+.register-form {
+  background: #fff;
+  padding: var(--s8) var(--s7);
+  border: 1px solid var(--c-border);
+}
+.field-group { display: grid; gap: var(--s5); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+@media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+.field { display: grid; gap: var(--s2); }
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-dark);
+}
+.field input, .field select, .field textarea {
+  height: 48px; padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  font-size: 14px;
+  font-family: var(--f-body);
+}
+.field textarea { height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--c-dark); outline-offset: 0;
+  border-color: var(--c-dark);
+}
+.field-divider {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--c-muted);
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: var(--s3);
+  margin-top: var(--s3);
+}
+.field-help {
+  font-size: 12px; color: var(--c-muted); margin-top: 2px;
+}
+.required { color: var(--c-error); }
+
+/* ============================================================
+   FOOTER — handover §6.9
+   ============================================================ */
+.footer {
+  background: var(--c-footer);
+  padding: var(--s10) 0 var(--s7);
+  margin-top: var(--s10);
+  border-top: 1px solid var(--c-border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: var(--s8);
+}
+.footer h4 {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: var(--s5);
+}
+.footer ul { list-style: none; display: grid; gap: var(--s3); }
+.footer ul a { color: var(--c-dark); font-size: 14px; }
+.footer ul a:hover { color: var(--c-muted); }
+.footer-brand .logo { margin-bottom: var(--s3); display: inline-block; }
+.footer-brand p { font-size: 14px; color: var(--c-muted); max-width: 320px; }
+.footer-news input {
+  width: 100%; height: 44px; padding: 0 14px;
+  border: 1px solid var(--c-border); background: #fff;
+  margin-top: var(--s3);
+  font-size: 14px;
+}
+.footer-news .btn { margin-top: var(--s3); width: 100%; }
+.footer-bottom {
+  margin-top: var(--s8);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--c-border);
+  display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: space-between;
+}
+.footer-bottom span, .footer-bottom a { font-size: 12px; color: var(--c-muted); letter-spacing: 0.06em; }
+.payment-marks { display: flex; gap: var(--s3); }
+.payment-mark {
+  width: 36px; height: 22px;
+  background: #fff; border: 1px solid var(--c-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--c-muted); letter-spacing: 0.06em;
+}
+.social-row { display: flex; gap: var(--s3); margin-top: var(--s4); }
+.social-row a {
+  width: 36px; height: 36px;
+  border: 1px solid var(--c-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--c-dark);
+}
+.social-row a:hover { background: var(--c-cream); }
+
+/* ============================================================
+   QUICK VIEW MODAL — handover §6.4 + §7.8
+   ============================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 100;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: var(--s4);
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff;
+  max-width: 960px; width: 100%;
+  max-height: 90vh; overflow: auto;
+  padding: var(--s7);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s7);
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.modal-image { aspect-ratio: 1/1; background: var(--c-cream); }
+.modal-image img { width: 100%; height: 100%; object-fit: cover; }
+.modal h3 {
+  font-family: var(--f-heading);
+  font-size: 28px;
+  margin-bottom: var(--s3);
+}
+.modal .price { font-size: 18px; margin-bottom: var(--s5); }
+.modal-info p { color: var(--c-text); margin-bottom: var(--s5); }
+.modal-info .qty { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s5); }
+.modal-info .qty button { width: 36px; height: 36px; border: 1px solid var(--c-border); }
+.modal-info .qty input { width: 60px; height: 36px; text-align: center; border: 1px solid var(--c-border); }
+
+/* ============================================================
+   SIGN IN MODAL
+   ============================================================ */
+.signin-modal {
+  background: #fff;
+  max-width: 420px; width: 100%;
+  padding: var(--s8) var(--s7) var(--s7);
+  position: relative;
+  display: block;
+}
+.signin-modal .modal-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.signin-modal h2 {
+  font-family: var(--f-display);
+  font-size: 36px; font-weight: 400;
+  margin-bottom: var(--s2);
+}
+.signin-modal .lead { color: var(--c-muted); font-size: 14px; margin-bottom: var(--s5); }
+.signin-modal .field { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.signin-modal .field label {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--c-dark);
+}
+.signin-modal .field input {
+  height: 48px; padding: 12px 14px;
+  border: 1px solid var(--c-border); background: #fff; font-size: 14px;
+}
+.signin-modal .field input:focus { outline: 2px solid var(--c-dark); border-color: var(--c-dark); }
+.signin-modal .forgot {
+  font-size: 13px; color: var(--c-muted);
+  margin-top: -8px; margin-bottom: var(--s4);
+  display: inline-block;
+}
+.signin-modal .forgot:hover { color: var(--c-dark); }
+.signin-divider {
+  display: flex; align-items: center; gap: var(--s3);
+  margin: var(--s5) 0;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-muted);
+}
+.signin-divider::before, .signin-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--c-border);
+}
+.signin-modal .new-customer {
+  text-align: center;
+}
+.signin-modal .new-customer h4 {
+  font-family: var(--f-heading);
+  font-size: 18px; font-weight: 400; margin-bottom: 4px;
+}
+.signin-modal .new-customer p {
+  font-size: 13px; color: var(--c-muted); margin-bottom: var(--s4);
+}
+
+/* ============================================================
+   RESPONSIVE — handover §5.5
+   ============================================================ */
+@media (max-width: 1024px) {
+  .nav { padding: 0 24px; grid-template-columns: auto 1fr auto; height: 64px; }
+  .nav-left, .nav-right { display: none; }
+  .hamburger, .cart-mobile { display: inline-flex; }
+  .logo { font-size: 22px; }
+  .logo-tag { font-size: 8px; }
+  .hero-arrow { display: none; }
+  .pillars-grid { grid-template-columns: 1fr; gap: var(--s5); }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .products { grid-template-columns: repeat(3, 1fr); }
+  .story, .trade, .studio-grid, .register-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s7);
+  }
+  .trade-content, .register-form { padding: var(--s7); }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s7); }
+  .modal { grid-template-columns: 1fr; }
+  .section { padding: var(--s9) 0; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 0 20px; }
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-text h1 { font-size: 40px; }
+  .section { padding: var(--s8) 0; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER (with announcement bar) + MEGA MENU ========== -->
+<header class="header over-hero">
+  <div class="announce" role="region" aria-label="Site announcement">Complimentary local delivery on orders over $750 — book a studio visit any day this week</div>
+  <nav class="nav" aria-label="Primary">
+    <button class="hamburger icon-btn" aria-label="Open menu" id="menuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <div class="nav-left">
+      <div class="has-mega" style="position: static;">
+        <a href="#shop" class="mega-trigger" aria-haspopup="true" aria-expanded="false">Shop</a>
+        <div class="mega" role="menu" aria-label="Categories">
+          <div class="mega-grid">
+            <div class="mega-col-1">
+              <h4>Furniture</h4>
+              <ul class="mega-list">
+                <li><a href="#">Tables</a></li>
+                <li><a href="#">Sideboards &amp; Cabinets</a></li>
+                <li><a href="#">Nightstands &amp; Side Tables</a></li>
+                <li><a href="#">Benches &amp; Stools</a></li>
+                <li><a href="#">Coffee Tables</a></li>
+                <li><a class="all-link" href="#">All furniture →</a></li>
+              </ul>
+              <h4>Vintage Furniture</h4>
+              <ul class="mega-list">
+                <li><a href="#">Vintage Dining Tables</a></li>
+                <li><a href="#">Vintage Chairs &amp; Stools</a></li>
+                <li><a href="#">Vintage Sideboards &amp; Consoles</a></li>
+                <li><a href="#">Vintage European</a></li>
+                <li><a class="all-link" href="#">All vintage furniture →</a></li>
+              </ul>
+            </div>
+            <div class="mega-col-2">
+              <h4>Pottery &amp; Vessels</h4>
+              <ul class="mega-list">
+                <li><a href="#">Turkish Pottery</a></li>
+                <li><a href="#">European Pottery</a></li>
+                <li><a href="#">Asian Pottery</a></li>
+                <li><a href="#">Pottery Lamps</a></li>
+                <li><a class="all-link" href="#">All pottery →</a></li>
+              </ul>
+              <h4>Reclaimed &amp; Vintage Goods</h4>
+              <ul class="mega-list">
+                <li><a href="#">Reclaimed Wooden Goods</a></li>
+                <li><a href="#">Vintage Wooden Goods</a></li>
+                <li><a href="#">Vintage Woven Goods</a></li>
+                <li><a href="#">Vintage Stone</a></li>
+                <li><a href="#">Vintage Misc</a></li>
+              </ul>
+            </div>
+            <div class="mega-col-3">
+              <h4>Other Collections</h4>
+              <ul class="mega-list">
+                <li><a href="#">Contemporary Collection</a></li>
+                <li><a href="#">Faux Branches &amp; Dried Moss</a></li>
+                <li><a href="#new-arrivals">New Arrivals</a></li>
+                <li><a class="all-link" href="#">All vintage →</a></li>
+              </ul>
+              <h4>Shop By</h4>
+              <ul class="mega-list">
+                <li><a href="#">Shop the Collection Overview</a></li>
+                <li><a href="#">Locate a Retailer</a></li>
+                <li><a href="#studio">Book a Studio Visit</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="mega-promo">
+                <img src="https://static.wixstatic.com/media/eb0e7b_b7d396137ad24d3bbc454bf15fa64df4~mv2.jpg/v1/fill/w_700,h_560,q_85/eb0e7b_b7d396137ad24d3bbc454bf15fa64df4~mv2.jpg" alt="Editorial promo image" />
+                <div class="mega-promo-content">
+                  <span class="eyebrow" style="color: rgba(255,255,255,.85);">New This Week</span>
+                  <h3>A fresh selection from European workshops.</h3>
+                  <a href="#new-arrivals" class="btn btn-primary" style="background:#fff;color:#000;">Shop new arrivals</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about">About</a>
+    </div>
+
+    <a href="#" class="logo" aria-label="Hauer Market home">
+      Hauer Market
+      <span class="logo-tag">Furniture · Antiques · Accessories</span>
+    </a>
+
+    <div class="nav-right">
+      <a href="#wholesale-steps">Trade</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.hauermarket.com/blog" target="_blank" rel="noopener">Journal</a>
+      <div class="nav-icons">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn signin-btn" aria-label="Sign in or apply for an account" onclick="openSignIn()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+          <span class="signin-label">Sign in</span>
+        </button>
+        <button class="icon-btn" aria-label="Cart, 2 items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-2 12H5L3 6Z"/><path d="M8 10v0M16 10v0"/></svg>
+          <span class="cart-badge">2</span>
+        </button>
+      </div>
+    </div>
+    <button class="icon-btn cart-mobile" aria-label="Cart, 2 items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-2 12H5L3 6Z"/><path d="M8 10v0M16 10v0"/></svg>
+      <span class="cart-badge">2</span>
+    </button>
+  </nav>
+</header>
+
+<!-- ========== MOBILE DRAWER ========== -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile navigation" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="logo">Hauer Market</span>
+    <button class="icon-btn" aria-label="Close menu" onclick="closeDrawer()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-section">
+      <h4>Shop</h4>
+      <details>
+        <summary>Furniture</summary>
+        <ul>
+          <li><a href="#">Tables</a></li>
+          <li><a href="#">Sideboards &amp; Cabinets</a></li>
+          <li><a href="#">Nightstands &amp; Side Tables</a></li>
+          <li><a href="#">Benches &amp; Stools</a></li>
+          <li><a href="#">Coffee Tables</a></li>
+          <li><a href="#">All furniture →</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Vintage Furniture</summary>
+        <ul>
+          <li><a href="#">Vintage Dining Tables</a></li>
+          <li><a href="#">Vintage Chairs &amp; Stools</a></li>
+          <li><a href="#">Vintage Sideboards &amp; Consoles</a></li>
+          <li><a href="#">Vintage European</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Pottery &amp; Vessels</summary>
+        <ul>
+          <li><a href="#">Turkish Pottery</a></li>
+          <li><a href="#">European Pottery</a></li>
+          <li><a href="#">Asian Pottery</a></li>
+          <li><a href="#">Pottery Lamps</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Reclaimed &amp; Vintage Goods</summary>
+        <ul>
+          <li><a href="#">Reclaimed Wooden Goods</a></li>
+          <li><a href="#">Vintage Wooden Goods</a></li>
+          <li><a href="#">Vintage Woven Goods</a></li>
+          <li><a href="#">Vintage Stone</a></li>
+          <li><a href="#">Vintage Misc</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Other</summary>
+        <ul>
+          <li><a href="#">Contemporary Collection</a></li>
+          <li><a href="#">Faux Branches &amp; Dried Moss</a></li>
+          <li><a href="#new-arrivals" onclick="closeDrawer()">New Arrivals</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="drawer-section">
+      <h4>Hauer Market</h4>
+      <ul>
+        <li><a href="#about" onclick="closeDrawer()">About</a></li>
+        <li><a href="#wholesale-steps" onclick="closeDrawer()">Trade &amp; designer</a></li>
+        <li><a href="#studio" onclick="closeDrawer()">Studio appointment</a></li>
+        <li><a href="#">Locate a retailer</a></li>
+        <li><a href="https://www.hauermarket.com/blog" target="_blank" rel="noopener">Journal</a></li>
+        <li><a href="#contact" onclick="closeDrawer()">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="drawer-utility">
+    <button class="btn btn-secondary" onclick="closeDrawer(); openSignIn();">Sign in</button>
+    <button class="btn btn-primary" onclick="closeDrawer(); openRegister();">Apply for trade pricing</button>
+  </div>
+</aside>
+
+<!-- ========== HERO SLIDESHOW ========== -->
+<section class="hero" aria-label="Featured collections">
+  <div class="hero-slide active" style="background:#3d3935;">
+    <img src="https://static.wixstatic.com/media/eb0e7b_b7d396137ad24d3bbc454bf15fa64df4~mv2.jpg/v1/fill/w_2000,h_1200,q_85/eb0e7b_b7d396137ad24d3bbc454bf15fa64df4~mv2.jpg" alt="A curated room of reclaimed wood furniture and pottery" />
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-text">
+          <span class="eyebrow">Spring 2026 Collection</span>
+          <h1 class="display">Heirloom pieces, gathered with intention.</h1>
+          <p>A curated selection of furniture, antiques, and accessories chosen for the way you live now — and for the rooms you'll keep returning to.</p>
+          <a href="#new-arrivals" class="btn">Shop the collection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-slide" style="background:#5a544a;">
+    <img src="https://static.wixstatic.com/media/eb0e7b_6daa0887aef0465ab37a384d3848ec45~mv2.png/v1/fill/w_2000,h_1200,q_85/eb0e7b_6daa0887aef0465ab37a384d3848ec45~mv2.png" alt="Reclaimed wood dining table styled with vintage pottery" />
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-text">
+          <span class="eyebrow">Reclaimed Wood</span>
+          <h1 class="display">Quiet rooms, considered objects.</h1>
+          <p>Dining tables, sideboards, and benches handcrafted from salvaged timber — each carrying the marks of a longer life.</p>
+          <a href="#" class="btn">Browse furniture</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-slide" style="background:#7a6b58;">
+    <img src="https://static.wixstatic.com/media/eb0e7b_4ca86a9602ea434e9713b1e32d527adf~mv2.jpg/v1/fill/w_2000,h_1200,q_85/eb0e7b_4ca86a9602ea434e9713b1e32d527adf~mv2.jpg" alt="Vintage pottery vessels arranged on a sideboard" />
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-text">
+          <span class="eyebrow">By Appointment</span>
+          <h1 class="display">Studio visits, on the days that suit you.</h1>
+          <p>Spend an hour or two with our team, see the new pieces in person, and find what's right for the rooms you're shaping.</p>
+          <a href="#studio" class="btn">Book a visit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" aria-label="Previous slide" onclick="changeSlide(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <button class="hero-arrow next" aria-label="Next slide" onclick="changeSlide(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <div class="hero-controls" role="tablist">
+    <button class="hero-dot active" aria-label="Slide 1" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" aria-label="Slide 2" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" aria-label="Slide 3" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- ========== BRAND PILLARS ========== -->
+<section class="pillars" aria-label="Why Hauer Market">
+  <div class="container">
+    <div class="pillars-grid">
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v10h18V10"/><path d="M1 10l11-7 11 7"/><path d="M9 21V14h6v7"/></svg>
+        <h4>Personal local delivery</h4>
+        <p>One-on-one delivery from our team — not a courier — to homes and studios across the region.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <h4>Family-run Canadian business</h4>
+        <p>Independent and family-owned. Every choice — from sourcing to packing — is made by people you can call.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-3h5L16 6"/></svg>
+        <h4>Pre-ship photos for vintage</h4>
+        <p>Each one-of-a-kind vintage piece is photographed before it ships — so what arrives is exactly what you saw.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CATEGORY TILES ========== -->
+<section class="section" id="shop" aria-label="Shop categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Shop the collection</span>
+        <h2>Find your next piece.</h2>
+      </div>
+      <a href="#" class="btn-tertiary">View all categories</a>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#" style="background:var(--c-cream);">
+        <img src="https://static.wixstatic.com/media/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png/v1/fill/w_600,h_750,q_85/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png" alt="Furniture category" />
+        <span>Furniture</span>
+      </a>
+      <a class="tile" href="#" style="background:var(--c-greige);">
+        <img src="https://static.wixstatic.com/media/eb0e7b_15c8d9fe1405479688c0d3cad694b619~mv2.png/v1/fill/w_600,h_750,q_85/eb0e7b_15c8d9fe1405479688c0d3cad694b619~mv2.png" alt="Vintage pottery and vessels" />
+        <span>Pottery & Vessels</span>
+      </a>
+      <a class="tile" href="#" style="background:var(--c-cream);">
+        <img src="https://static.wixstatic.com/media/eb0e7b_477187257f994b31802bb29925955cd7~mv2.png/v1/fill/w_600,h_750,q_85/eb0e7b_477187257f994b31802bb29925955cd7~mv2.png" alt="Reclaimed wood category" />
+        <span>Reclaimed Wood</span>
+      </a>
+      <a class="tile" href="#" style="background:var(--c-greige);">
+        <img src="https://static.wixstatic.com/media/eb0e7b_99472f0b816a4447b6879fc69375e9b7~mv2.png/v1/fill/w_600,h_750,q_85/eb0e7b_99472f0b816a4447b6879fc69375e9b7~mv2.png" alt="Vintage accessories" />
+        <span>Vintage Accents</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEW ARRIVALS ========== -->
+<section class="section section-cream" id="new-arrivals" aria-label="New arrivals">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Just in</span>
+        <h2>New arrivals.</h2>
+        <p class="lead">A first look at this week's pieces — vintage finds, reclaimed wood, and a handful of contemporary makers.</p>
+      </div>
+      <a href="#" class="btn-tertiary">View all →</a>
+    </div>
+    <div class="products">
+      <div class="product">
+        <div class="product-image">
+          <span class="product-badge">New</span>
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/Bowie3DoorSideboard-DistressedBlack.png" alt="Walnut sideboard, front view" />
+          <button class="product-quickview" onclick="openQuickView('Walnut Sideboard, c.1960', '$2,840', 'A three-door sideboard with a distressed black finish — generous storage, simple lines.')">Quick view</button>
+        </div>
+        <h3>Three-door sideboard, distressed finish</h3>
+        <p class="price">$2,840</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/HollisSideboard_8.png" alt="Reclaimed wood sideboard" />
+          <button class="product-quickview" onclick="openQuickView('Reclaimed wood sideboard', '$3,200', 'Wide-frame sideboard built from salvaged wood — finished in our studio, marks left as found.')">Quick view</button>
+        </div>
+        <h3>Reclaimed wood sideboard</h3>
+        <p class="price">$3,200</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <span class="product-badge">One of one</span>
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/MabelVintageStool-Semi_5.png" alt="Vintage low stool" />
+          <button class="product-quickview" onclick="openQuickView('Vintage low stool', '$220', 'A low timber stool with a hand-finished seat — useful where a chair won't fit.')">Quick view</button>
+        </div>
+        <h3>Vintage low stool</h3>
+        <p class="price">$220</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/OtisWallScreen_2.png" alt="Wooden milking stool" />
+          <button class="product-quickview" onclick="openQuickView('Folding wood wall screen', '$185', 'A folding wall screen in unfinished wood — a quiet way to divide a room.')">Quick view</button>
+        </div>
+        <h3>Folding wood wall screen</h3>
+        <p class="price">$185</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/FauxFreshCutStem_3.png" alt="Vintage woven floor basket" />
+          <button class="product-quickview" onclick="openQuickView('Faux fresh-cut botanical', '$140', 'A faux botanical stem — for rooms where a real stem won't last.')">Quick view</button>
+        </div>
+        <h3>Faux fresh-cut botanical</h3>
+        <p class="price">$140</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <span class="product-badge">New</span>
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/LouisIV-Empire.png" alt="Stone fruit bowl" />
+          <button class="product-quickview" onclick="openQuickView('Empire-style accent chair', '$320', 'An Empire-style chair on turned legs — sturdy, low-key, made to be sat in.')">Quick view</button>
+        </div>
+        <h3>Empire-style accent chair</h3>
+        <p class="price">$320</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/AshbyNatural-Cabinet.png" alt="Pine bench" />
+          <button class="product-quickview" onclick="openQuickView('Natural wood cabinet', '$640', 'A tall natural-finish cabinet — three doors, plenty of storage, untreated wood.')">Quick view</button>
+        </div>
+        <h3>Natural wood cabinet</h3>
+        <p class="price">$640</p>
+      </div>
+      <div class="product">
+        <div class="product-image">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/RegisMirror-Nat.png" alt="Brass candleholder pair" />
+          <button class="product-quickview" onclick="openQuickView('Round wood-framed mirror', '$96', 'A circular mirror in a natural-wood frame — for a hall, a bath, or an entry.')">Quick view</button>
+        </div>
+        <h3>Round wood-framed mirror</h3>
+        <p class="price">$96</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BRAND STORY 1 ========== -->
+<section class="section" aria-label="Brand story">
+  <div class="container">
+    <div class="story">
+      <div class="story-img">
+        <img src="https://static.wixstatic.com/media/eb0e7b_aa1c4f4f9e754ed5a14f80490f8ade75~mv2.png/v1/fill/w_800,h_640,q_85/eb0e7b_aa1c4f4f9e754ed5a14f80490f8ade75~mv2.png" alt="A pair of vintage ceramic vessels on a wooden surface" />
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Sourced widely</span>
+        <h2>Pieces with a past.</h2>
+        <p>We travel for things that don't make it into catalogues — Anatolian pottery, French country furniture, and small finds from estates that don't have websites. Most pieces are one-of-one, photographed and listed only after they've crossed our threshold.</p>
+        <a href="#" class="btn-tertiary">See what's just in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BRAND STORY 2 ========== -->
+<section class="section section-cream" aria-label="Reclaimed wood">
+  <div class="container">
+    <div class="story reverse">
+      <div class="story-img">
+        <img src="https://static.wixstatic.com/media/eb0e7b_c1d77d28b0b146eca1d7a03a099383d5~mv2.png/v1/fill/w_800,h_640,q_85/eb0e7b_c1d77d28b0b146eca1d7a03a099383d5~mv2.png" alt="Reclaimed wood furniture in a workshop" />
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Reclaimed wood</span>
+        <h2>Old timber. Quiet hands.</h2>
+        <p>Tables, sideboards, and benches built from boards we sourced ourselves — barn pine, salvaged oak, the occasional walnut beam. Each piece is finished in our studio, and the marks the wood arrived with stay where they are.</p>
+        <a href="#" class="btn-tertiary">Browse reclaimed wood</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BRAND STORY 3 ========== -->
+<section class="section" aria-label="Pottery & vessels">
+  <div class="container">
+    <div class="story">
+      <div class="story-img">
+        <img src="https://static.wixstatic.com/media/eb0e7b_b25b48d560e441e6a4c086eccb05ba1c~mv2.jpg/v1/fill/w_800,h_640,q_85/eb0e7b_b25b48d560e441e6a4c086eccb05ba1c~mv2.jpg" alt="Vintage stoneware on a shelf" />
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Pottery & vessels</span>
+        <h2>Vessels for everyday rooms.</h2>
+        <p>Earthenware, stoneware, and the occasional terracotta — gathered for the way they sit on a sideboard, fill a window, or anchor a quiet corner. Useful pieces, kept the way they were made.</p>
+        <a href="#" class="btn-tertiary">Shop pottery & vessels</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPLORE OUR FINISHES (scroll-driven) ========== -->
+<section class="finishes" aria-label="Explore our finishes">
+  <div class="finishes-head">
+    <span class="eyebrow">Explore our finishes</span>
+    <h2>Three finishes, one rule: nothing forced.</h2>
+    <p>Reclaimed, aged, or quietly antique — every piece keeps the story it arrived with.</p>
+  </div>
+  <div class="finishes-grid">
+    <!-- Sticky image stage -->
+    <div class="finishes-stage">
+      <div class="finishes-stage-inner">
+        <div class="finishes-stage-img active" data-panel="0">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/Theodore-AgedBrown_2.png" alt="Reclaimed wood furniture in aged brown finish" loading="lazy" />
+        </div>
+        <div class="finishes-stage-img" data-panel="1">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/TitoLarge.png" alt="Large vintage pottery vessel" loading="lazy" />
+        </div>
+        <div class="finishes-stage-img" data-panel="2">
+          <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/VintageFrenchWovenChairs-Setof4_2.png" alt="Set of vintage French woven chairs" loading="lazy" />
+        </div>
+      </div>
+    </div>
+    <!-- Stacked text panels -->
+    <div class="finishes-panels">
+      <article class="finishes-panel active" data-panel="0">
+        <span class="num">01 / 03</span>
+        <span class="eyebrow">Reclaimed wood</span>
+        <h3>Boards with a past.</h3>
+        <p>Salvaged barn pine, oak beams, and the occasional walnut — built up in our studio into tables, sideboards, and benches. Each piece keeps the marks the timber arrived with.</p>
+        <a href="#" class="btn-tertiary">Browse reclaimed wood</a>
+      </article>
+      <article class="finishes-panel" data-panel="1">
+        <span class="num">02 / 03</span>
+        <span class="eyebrow">Vintage pottery</span>
+        <h3>Vessels worth keeping.</h3>
+        <p>Earthenware and stoneware gathered widely — Anatolian, French country, and the occasional Asian piece. Useful objects with weight, shape, and a long memory.</p>
+        <a href="#" class="btn-tertiary">Browse pottery &amp; vessels</a>
+      </article>
+      <article class="finishes-panel" data-panel="2">
+        <span class="num">03 / 03</span>
+        <span class="eyebrow">European antiques</span>
+        <h3>Slow finds, far places.</h3>
+        <p>Tables, chairs, and accessories sourced in person from markets and estates across Europe. One of one, photographed in our studio before it ships.</p>
+        <a href="#" class="btn-tertiary">Browse European antiques</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDITORIAL DARK BANNER ========== -->
+<section class="editorial" aria-label="Brand statement">
+  <div class="container">
+    <h2 class="display">Rooms that hold up. Pieces that read as yours.</h2>
+    <p>For homes that aren't trying to look like anyone else's.</p>
+    <a href="#about" class="btn">Read our story</a>
+  </div>
+</section>
+
+<!-- ========== TRADE TEASER ========== -->
+<section class="trade" id="wholesale-steps" aria-label="Trade & designer pricing">
+  <div class="trade-img">
+    <img src="https://static.wixstatic.com/media/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png/v1/fill/w_1200,h_750,q_85/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png" alt="A retail showroom styled with Hauer Market pieces" />
+  </div>
+  <div class="trade-content">
+    <span class="eyebrow">For the trade</span>
+    <h2>Trade & designer pricing.</h2>
+    <p>Whether you run a storefront, an online shop, or a design firm, we work with retailers and designers across North America. Apply once — our team reviews each application and, when approved, assigns a pricelist tailored to how you sell.</p>
+    <a href="#register" class="btn btn-primary">Apply for trade pricing</a>
+  </div>
+</section>
+
+<!-- ========== STUDIO APPOINTMENT TEASER ========== -->
+<section class="studio" id="studio" aria-label="Studio appointment">
+  <div class="container">
+    <div class="studio-grid">
+      <div class="studio-content">
+        <span class="eyebrow">Visit the studio</span>
+        <h2>Spend an hour with us.</h2>
+        <p style="margin-top: var(--s5); color: var(--c-muted);">Walk through what's in this week, set aside what you like, and leave with a clearer idea of what's right for the room you're working on. Appointments are free.</p>
+      </div>
+      <div class="studio-cards">
+        <div class="studio-card">
+          <div>
+            <h4>One-hour studio visit</h4>
+            <p>Browse, set aside, and ask questions.</p>
+          </div>
+          <a href="#" class="btn btn-secondary">Book</a>
+        </div>
+        <div class="studio-card">
+          <div>
+            <span class="recommended">Recommended for new customers</span>
+            <h4>Two-hour studio visit</h4>
+            <p>Browse, style, and plan with our team.</p>
+          </div>
+          <a href="#" class="btn btn-secondary">Book</a>
+        </div>
+        <div class="studio-card">
+          <div>
+            <h4>Online order pickup</h4>
+            <p>Quick stop to collect what you've ordered online.</p>
+          </div>
+          <a href="#" class="btn btn-secondary">Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INSTAGRAM STRIP ========== -->
+<section class="insta" aria-label="From our Instagram">
+  <div class="container">
+    <div class="insta-head">
+      <span class="eyebrow">Follow along</span>
+      <h2>From the studio, every week.</h2>
+      <a href="#" target="_blank" rel="noopener">@hauermarket on Instagram →</a>
+    </div>
+    <div class="insta-grid">
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_ae8c4dc11b4a491fa8d9b32c1b49ac41~mv2.jpg/v1/fill/w_400,h_400,q_85/eb0e7b_ae8c4dc11b4a491fa8d9b32c1b49ac41~mv2.jpg" alt="Studio photo" /></a>
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_708837bb5aac4ebab6ab46b099b770b1~mv2.jpg/v1/fill/w_400,h_400,q_85/eb0e7b_708837bb5aac4ebab6ab46b099b770b1~mv2.jpg" alt="Studio photo" /></a>
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_aa1c4f4f9e754ed5a14f80490f8ade75~mv2.png/v1/fill/w_400,h_400,q_85/eb0e7b_aa1c4f4f9e754ed5a14f80490f8ade75~mv2.png" alt="Studio photo" /></a>
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_c1d77d28b0b146eca1d7a03a099383d5~mv2.png/v1/fill/w_400,h_400,q_85/eb0e7b_c1d77d28b0b146eca1d7a03a099383d5~mv2.png" alt="Studio photo" /></a>
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png/v1/fill/w_400,h_400,q_85/eb0e7b_b380b0acdb7e454fb23d94868cb0d697~mv2.png" alt="Studio photo" /></a>
+      <a href="#" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/eb0e7b_15c8d9fe1405479688c0d3cad694b619~mv2.png/v1/fill/w_400,h_400,q_85/eb0e7b_15c8d9fe1405479688c0d3cad694b619~mv2.png" alt="Studio photo" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="newsletter" aria-label="Newsletter signup">
+  <div class="container">
+    <span class="eyebrow">Stay in touch</span>
+    <h2>Join the mailing list.</h2>
+    <p>New pieces, studio openings, and the occasional dispatch from the road. No more than twice a month.</p>
+    <form onsubmit="event.preventDefault(); alert('Thank you — you have been added to our mailing list.');">
+      <input type="email" placeholder="Email address" aria-label="Email address" required />
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== CUSTOMER REGISTRATION MODAL (UNIFIED) ========== -->
+<div class="modal-backdrop" id="registerBackdrop" onclick="closeRegister(event)" aria-hidden="true">
+<section class="register-modal" role="dialog" aria-labelledby="registerTitle" onclick="event.stopPropagation();" id="register">
+  <div class="container">
+    <div class="register-grid">
+      <div class="register-intro">
+        <span class="eyebrow">Trade & designer</span>
+        <h2>Customer registration.</h2>
+        <p>One application for both retailers and designers. Our team reviews each submission within two business days and, on approval, assigns a pricelist that fits how you sell. No mailto links, no pricing exposed before approval.</p>
+        <ul>
+          <li>Retailers — storefronts and online shops.</li>
+          <li>Designers — individuals and design firms of any size.</li>
+          <li>Pricing assigned on approval; visible only after sign-in.</li>
+          <li>All fields below are required unless noted.</li>
+        </ul>
+      </div>
+      <form class="register-form" onsubmit="event.preventDefault(); alert('Thank you — your application has been submitted. We will be in touch within two business days.');">
+        <div class="field-group">
+          <div class="field-divider">Your details</div>
+          <div class="field-row">
+            <div class="field"><label for="firstName">First name <span class="required">*</span></label><input id="firstName" name="firstName" required /></div>
+            <div class="field"><label for="lastName">Last name <span class="required">*</span></label><input id="lastName" name="lastName" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="email">Email <span class="required">*</span></label><input id="email" type="email" name="email" required /></div>
+            <div class="field"><label for="phone">Phone <span class="required">*</span></label><input id="phone" type="tel" name="phone" required /></div>
+          </div>
+          <div class="field"><label for="position">Position in the company <span class="required">*</span></label><input id="position" name="position" required /></div>
+
+          <div class="field-divider">Your business</div>
+          <div class="field"><label for="company">Company name <span class="required">*</span></label><input id="company" name="company" required /></div>
+          <div class="field"><label for="address">Address <span class="required">*</span></label><input id="address" name="address" placeholder="Street, city, province / state, postal code, country" required /></div>
+          <div class="field-row">
+            <div class="field"><label for="bin">HST / GST Business Number (BIN) <span class="required">*</span></label><input id="bin" name="bin" required /></div>
+            <div class="field"><label for="years">Years in business <span class="required">*</span></label><input id="years" type="number" min="0" name="years" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="website">Website URL <span class="required">*</span></label><input id="website" type="url" name="website" placeholder="https://" required /></div>
+            <div class="field"><label for="social">Social media <span class="required">*</span></label><input id="social" name="social" placeholder="Instagram, Facebook, etc." required /></div>
+          </div>
+          <div class="field">
+            <label for="businessType">Business type <span class="required">*</span></label>
+            <select id="businessType" name="businessType" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Storefront only</option>
+              <option>Storefront shop</option>
+              <option>Storefront and online store</option>
+              <option>Online only</option>
+              <option>Individual designer</option>
+              <option>Design firm — 2–4 designers</option>
+              <option>Design firm — 5+ designers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="revenue">Annual sales revenue <span class="required">*</span></label>
+            <select id="revenue" name="revenue" required>
+              <option value="" disabled selected>Select a range</option>
+              <option>Less than $250K</option>
+              <option>$250K – $500K</option>
+              <option>$500K – $1M</option>
+              <option>$1M – $2M</option>
+              <option>$2M – $5M</option>
+              <option>$5M – $10M</option>
+              <option>$10M – $20M</option>
+              <option>Greater than $20M</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hear">How did you hear about us? <span class="required">*</span></label>
+            <select id="hear" name="hear" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Social media (Facebook, Instagram, Pinterest)</option>
+              <option>Interior Design Show (IDS)</option>
+              <option>Online search (Google etc.)</option>
+              <option>Word of mouth</option>
+              <option>Magazine or publication</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="comments">Additional comments about your business <span class="required">*</span></label>
+            <textarea id="comments" name="comments" required placeholder="Tell us a little about how you sell, who you sell to, and what you're looking for."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit application</button>
+          <p class="field-help">By submitting, you agree to be contacted by our team about your application. Your information is not shared with third parties.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <button class="modal-close icon-btn" aria-label="Close" onclick="closeRegister()" style="position:absolute;top:16px;right:16px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:#fff;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+  </button>
+</section>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Hauer Market</a>
+        <p>A curated collection of furniture, vintage finds, and reclaimed wood pieces — built for the rooms you keep returning to.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.7" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M11 16l1-7M9 14l3 1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v8h3v-8h2.5l.5-3H14V8z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Furniture</a></li>
+          <li><a href="#">Pottery & Vessels</a></li>
+          <li><a href="#">Reclaimed Wood</a></li>
+          <li><a href="#">Vintage Accents</a></li>
+          <li><a href="#">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hauer Market</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#wholesale-steps">Trade & designer</a></li>
+          <li><a href="#studio">Studio appointment</a></li>
+          <li><a href="#">Locate a retailer</a></li>
+          <li><a href="https://www.hauermarket.com/blog" target="_blank" rel="noopener">Journal</a></li>
+        </ul>
+      </div>
+      <div class="footer-news">
+        <h4>Stay in touch</h4>
+        <p style="font-size: 14px; color: var(--c-muted);">New pieces, studio updates, and the occasional dispatch.</p>
+        <form onsubmit="event.preventDefault(); alert('Thank you — you have been added to our mailing list.');">
+          <input type="email" placeholder="Email address" aria-label="Email address" required />
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hauer Market. All rights reserved.</span>
+      <div class="payment-marks" aria-label="Accepted payment methods">
+        <span class="payment-mark">VISA</span>
+        <span class="payment-mark">MC</span>
+        <span class="payment-mark">AMEX</span>
+        <span class="payment-mark">PAY</span>
+      </div>
+      <div>
+        <a href="#" style="margin-right: 16px;">Shipping</a>
+        <a href="#" style="margin-right: 16px;">Returns</a>
+        <a href="#" style="margin-right: 16px;">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SIGN IN MODAL ========== -->
+<div class="modal-backdrop" id="signinBackdrop" onclick="closeSignIn(event)">
+  <div class="signin-modal" onclick="event.stopPropagation();">
+    <button class="modal-close icon-btn" aria-label="Close" onclick="closeSignIn()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+    <span class="eyebrow">Customer access</span>
+    <h2>Sign in.</h2>
+    <p class="lead">For approved retailers and designers. Your assigned pricing will be visible after sign-in.</p>
+    <form onsubmit="event.preventDefault(); alert('This is a design mock — sign-in would route through the platform.');">
+      <div class="field"><label for="signinEmail">Email</label><input id="signinEmail" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="signinPwd">Password</label><input id="signinPwd" type="password" autocomplete="current-password" required /></div>
+      <a href="#" class="forgot">Forgot password?</a>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+    <div class="signin-divider">New here?</div>
+    <div class="new-customer">
+      <h4>Apply for trade pricing</h4>
+      <p>One application for both retailers and designers. Approval typically within two business days.</p>
+      <a href="#register" class="btn btn-secondary btn-block" onclick="closeSignIn()">Apply for an account</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== QUICK VIEW MODAL ========== -->
+<div class="modal-backdrop" id="quickViewBackdrop" onclick="closeQuickView(event)">
+  <div class="modal" onclick="event.stopPropagation();">
+    <button class="modal-close icon-btn" aria-label="Close" onclick="closeQuickView()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+    <div class="modal-image">
+      <img id="qvImage" src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/Bowie3DoorSideboard-DistressedBlack.png" alt="" />
+    </div>
+    <div class="modal-info">
+      <span class="eyebrow">Quick view</span>
+      <h3 id="qvTitle">Three-door sideboard, distressed finish</h3>
+      <p class="price" id="qvPrice">$2,840</p>
+      <p id="qvDesc">A three-door sideboard with a distressed black finish — generous storage, simple lines.</p>
+      <div class="qty">
+        <button aria-label="Decrease quantity">−</button>
+        <input type="number" value="1" min="1" aria-label="Quantity" />
+        <button aria-label="Increase quantity">+</button>
+      </div>
+      <button class="btn btn-primary btn-block">Add to cart</button>
+      <p style="margin-top: var(--s4); font-size: 13px;"><a href="#" class="btn-tertiary">View full details →</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   HERO SLIDESHOW
+   ============================================================ */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+let autoplayTimer;
+
+function goToSlide(index) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (index + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+function changeSlide(delta) {
+  goToSlide(currentSlide + delta);
+  resetAutoplay();
+}
+function startAutoplay() {
+  autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 6000);
+}
+function resetAutoplay() {
+  clearInterval(autoplayTimer);
+  startAutoplay();
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  startAutoplay();
+}
+
+/* ============================================================
+   QUICK VIEW
+   ============================================================ */
+function openQuickView(title, price, desc) {
+  document.getElementById('qvTitle').textContent = title;
+  document.getElementById('qvPrice').textContent = price;
+  document.getElementById('qvDesc').textContent = desc;
+  document.getElementById('quickViewBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeQuickView(e) {
+  if (e && e.target.classList && !e.target.classList.contains('modal-backdrop')) return;
+  document.getElementById('quickViewBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   SIGN IN MODAL
+   ============================================================ */
+function openSignIn() {
+  document.getElementById('signinBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('signinEmail')?.focus(), 50);
+}
+function closeSignIn(e) {
+  if (e && e.target.classList && !e.target.classList.contains('modal-backdrop')) return;
+  document.getElementById('signinBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   CUSTOMER REGISTRATION MODAL
+   ============================================================ */
+function openRegister() {
+  closeSignIn();
+  document.getElementById('registerBackdrop').classList.add('open');
+  document.getElementById('registerBackdrop').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('firstName')?.focus(), 50);
+}
+function closeRegister(e) {
+  if (e && e.target.classList && !e.target.classList.contains('modal-backdrop')) return;
+  document.getElementById('registerBackdrop').classList.remove('open');
+  document.getElementById('registerBackdrop').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/* Intercept any in-page link to #register and open the modal instead */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href="#register"]');
+  if (a) {
+    e.preventDefault();
+    openRegister();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeQuickView();
+    closeSignIn();
+    closeRegister();
+  }
+});
+
+/* ============================================================
+   FINISHES — scroll-driven image transitions
+   ============================================================ */
+(function setupFinishes() {
+  const panels = document.querySelectorAll('.finishes-panel');
+  const stages = document.querySelectorAll('.finishes-stage-img');
+  if (!panels.length || !stages.length) return;
+  const setActive = (idx) => {
+    panels.forEach(p => p.classList.toggle('active', Number(p.dataset.panel) === idx));
+    stages.forEach(s => s.classList.toggle('active', Number(s.dataset.panel) === idx));
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+        setActive(Number(entry.target.dataset.panel));
+      }
+    });
+  }, { threshold: [0.5, 0.75], rootMargin: "-20% 0px -20% 0px" });
+  panels.forEach(p => obs.observe(p));
+})();
+
+/* ============================================================
+   HEADER scroll-merge — transparent over hero, opaque past it
+   ============================================================ */
+(function setupHeaderScroll() {
+  const header = document.querySelector('.header');
+  const hero = document.querySelector('.hero');
+  if (!header || !hero) return;
+  const update = () => {
+    const heroBottom = hero.offsetTop + hero.offsetHeight - 80;
+    if (window.scrollY < heroBottom) {
+      header.classList.add('over-hero');
+    } else {
+      header.classList.remove('over-hero');
+    }
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();
+
+/* ============================================================
+   MEGA MENU — touch + :has() fallback
+   On touch devices, hover doesn't fire — tap to open / outside-tap to close.
+   On older browsers without :has() support, manually toggle a header class.
+   ============================================================ */
+(function setupMegaMenu() {
+  const hasMega = document.querySelector('.has-mega');
+  const trigger = hasMega?.querySelector('.mega-trigger');
+  const mega = hasMega?.querySelector('.mega');
+  const header = document.querySelector('.header');
+  if (!hasMega || !trigger || !mega || !header) return;
+
+  // Detect touch capability
+  const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  // Detect :has() support
+  const hasSelectorSupport = (() => {
+    try { document.querySelector(':has(*)'); return true; }
+    catch (e) { return false; }
+  })();
+
+  const openMega = () => {
+    mega.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+    header.classList.add('mega-open');
+  };
+  const closeMega = () => {
+    mega.classList.remove('open');
+    trigger.setAttribute('aria-expanded', 'false');
+    header.classList.remove('mega-open');
+  };
+
+  // Tap-to-open on touch devices
+  if (isTouch) {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (mega.classList.contains('open')) closeMega(); else openMega();
+    });
+    document.addEventListener('click', (e) => {
+      if (!hasMega.contains(e.target) && !mega.contains(e.target)) closeMega();
+    });
+  }
+
+  // :has() fallback — manually toggle header.mega-open on hover
+  if (!hasSelectorSupport && !isTouch) {
+    hasMega.addEventListener('mouseenter', () => header.classList.add('mega-open'));
+    hasMega.addEventListener('mouseleave', () => header.classList.remove('mega-open'));
+    mega.addEventListener('mouseenter', () => header.classList.add('mega-open'));
+    mega.addEventListener('mouseleave', () => header.classList.remove('mega-open'));
+  }
+
+  // Always close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMega();
+  });
+})();
+
+/* ============================================================
+   MOBILE DRAWER
+   ============================================================ */
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer').setAttribute('aria-hidden', 'false');
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer').setAttribute('aria-hidden', 'true');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('menuBtn')?.addEventListener('click', openDrawer);
+
+/* ============================================================
+   MEGA MENU — tap-to-toggle on touch devices (no hover)
+   ============================================================ */
+(function setupMegaTouch() {
+  const isTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+  if (!isTouch) return;
+  const trigger = document.querySelector('.mega-trigger');
+  const mega = document.querySelector('.mega');
+  if (!trigger || !mega) return;
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isOpen = mega.classList.toggle('open');
+    trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.has-mega') && !e.target.closest('.mega')) {
+      mega.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+/* Update Escape handler to close all overlays */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDrawer();
+    document.querySelector('.mega')?.classList.remove('open');
+  }
+});
+
+/* ============================================================
+   FONT FALLBACK — show prompt if Google Fonts blocked offline
+   ============================================================ */
+(function checkFonts() {
+  if (!document.fonts || !document.fonts.ready) return;
+  document.fonts.ready.then(() => {
+    // Google Fonts loaded successfully — nothing to do.
+  }).catch(() => {});
+})();
+
+/* ============================================================
+   VIEWPORT HEIGHT FIX FOR MOBILE BROWSERS (address bar shifting)
+   ============================================================ */
+(function setVH() {
+  const set = () => {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', vh + 'px');
+  };
+  set();
+  window.addEventListener('resize', set);
+  window.addEventListener('orientationchange', set);
+})();
+</script>
+</body>
+</html>
