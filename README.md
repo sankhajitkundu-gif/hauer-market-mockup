@@ -28,7 +28,7 @@ Sign in to your GitHub account, click **New repository**, name it (e.g. `hauer-m
 From this folder in Terminal:
 
 ```bash
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git remote add origin https://github.com/sankhajitkundu-gif/hauer-market-mockup.git
 git branch -M main
 git push -u origin main
 ```
@@ -44,7 +44,7 @@ In the repository on github.com:
 3. **Branch**: `main` / `(root)`
 4. Click **Save**
 
-Within ~30 seconds your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
+Within ~30 seconds your site is live at `https://sankhajitkundu-gif.github.io/hauer-market-mockup/`.
 
 ## Notes
 
