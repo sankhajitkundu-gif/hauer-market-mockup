@@ -118,8 +118,10 @@ p { color: var(--c-text); }
   border-radius: 0;
   transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
-.btn-primary { background: var(--c-dark); color: var(--c-button-text); }
-.btn-primary:hover { background: #4a4848; }
+/* Primary buttons: dark fill with WHITE text for clear contrast.
+   (Earlier draft used black-on-dark-grey per the original brief, which fails WCAG.) */
+.btn-primary { background: var(--c-dark); color: #FFFFFF; }
+.btn-primary:hover { background: #1A1919; }
 .btn-primary:active { transform: scale(.97); }
 .btn-secondary { background: transparent; color: var(--c-dark); border: 1px solid var(--c-dark); }
 .btn-secondary:hover { background: var(--c-dark); color: #fff; }
@@ -463,9 +465,20 @@ p { color: var(--c-text); }
    ============================================================ */
 .hero {
   position: relative;
-  height: clamp(560px, 72vh, 760px);
+  height: 100vh;
+  height: 100dvh; /* iOS Safari URL-bar safe */
+  min-height: 640px;
+  max-height: none;
   overflow: hidden;
   background: var(--c-greige);
+  margin: 0;
+}
+.hero-slide img {
+  /* Force full coverage — no letterboxing */
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center;
 }
 .hero-slide {
   position: absolute; inset: 0;
@@ -661,6 +674,40 @@ p { color: var(--c-text); }
 }
 .product .price.muted-price { color: var(--c-muted); font-size: 13px; }
 
+/* Variant swatches under the price — matches Shopify product-card pattern */
+.product-variants {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: var(--s3);
+}
+.product-variants .swatch {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
+  position: relative;
+}
+.product-variants .swatch:hover { transform: scale(1.12); }
+.product-variants .swatch.selected {
+  box-shadow: 0 0 0 1px var(--c-dark), inset 0 0 0 2px #fff;
+}
+.product-variants .swatch-more {
+  font-size: 11px; color: var(--c-muted);
+  letter-spacing: 0.04em;
+}
+/* Wood-finish swatch colours */
+.swatch.swatch-natural    { background: #c9a677; }
+.swatch.swatch-aged       { background: #6e4d2e; }
+.swatch.swatch-distressed { background: #2c2520; }
+.swatch.swatch-cream      { background: #efe1cd; }
+.swatch.swatch-charcoal   { background: #3c3933; }
+.swatch.swatch-bronze     { background: #8a6a3a; }
+.swatch.swatch-walnut     { background: #5a3a24; }
+.swatch.swatch-greige     { background: #d9d2c5; }
+.swatch.swatch-terracotta { background: #b06a47; }
+.swatch.swatch-stone      { background: #b8b1a5; }
+.swatch.swatch-honey      { background: #cd8e3c; }
+
 /* ============================================================
    BRAND STORY SECTIONS — handover §6.3 step 5
    ============================================================ */
@@ -689,57 +736,82 @@ p { color: var(--c-text); }
 
 /* ============================================================
    FINISHES — scroll-driven section with sticky image
+   Pattern: centered intro, then a two-column grid with a sticky
+   image stage on the left and three scrolling text panels on
+   the right. Active state crossfades the image and brightens
+   the matching panel.
    ============================================================ */
 .finishes {
   position: relative;
   background: var(--c-cream);
+  overflow: hidden;
 }
 .finishes-head {
   text-align: center;
-  padding: var(--s10) var(--s5) var(--s7);
-  max-width: 800px; margin: 0 auto;
+  padding: var(--s10) var(--s5) var(--s8);
+  max-width: 760px; margin: 0 auto;
 }
+.finishes-head .eyebrow { display: block; margin-bottom: var(--s4); }
 .finishes-head h2 {
   font-family: var(--f-display);
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(38px, 5.2vw, 64px);
   font-weight: 400;
+  line-height: 1.08;
 }
-.finishes-head p { color: var(--c-muted); margin-top: var(--s4); }
+.finishes-head p { color: var(--c-muted); margin-top: var(--s5); font-size: 17px; }
 
 .finishes-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: 0;
-  max-width: 1440px;
-  margin: 0 auto;
+  align-items: start;
 }
 
-/* Sticky image stage on the LEFT — full viewport height while panels scroll past */
+/* Sticky image stage on the LEFT — fills the column, full viewport-minus-header tall */
 .finishes-stage {
   position: sticky;
   top: var(--header-h);
-  /* 100vh fallback for older browsers; 100dvh for iOS Safari (excludes URL bar) */
   height: calc(100vh - var(--header-h));
   height: calc(100dvh - var(--header-h));
   overflow: hidden;
 }
 .finishes-stage-inner {
-  position: absolute; inset: var(--s7);
+  position: absolute; inset: 0;
   background: var(--c-greige);
   overflow: hidden;
 }
 .finishes-stage-img {
   position: absolute; inset: 0;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 700ms var(--ease), transform 1200ms var(--ease);
+  transform: scale(1.06);
+  transition: opacity 800ms var(--ease), transform 1400ms var(--ease);
+  will-change: opacity, transform;
 }
 .finishes-stage-img.active { opacity: 1; transform: scale(1); }
 .finishes-stage-img img {
   width: 100%; height: 100%; object-fit: cover;
 }
 
-/* Stacked text panels on the RIGHT — each panel is 100vh tall so they map 1:1 to the sticky image */
+/* Vertical progress indicator overlaid on the stage */
+.finishes-progress {
+  position: absolute;
+  right: var(--s6); top: 50%;
+  transform: translateY(-50%);
+  display: grid; gap: var(--s4);
+  z-index: 2;
+}
+.finishes-progress span {
+  width: 2px; height: 32px;
+  background: rgba(255,255,255,0.35);
+  display: block;
+  transition: background 400ms var(--ease), height 400ms var(--ease);
+}
+.finishes-progress span.active {
+  background: #fff;
+  height: 48px;
+}
+
+/* Stacked text panels on the RIGHT — each panel is one viewport tall so each maps 1:1 to a sticky image */
 .finishes-panels {
   display: grid;
 }
@@ -748,37 +820,59 @@ p { color: var(--c-text); }
   min-height: calc(100dvh - var(--header-h));
   padding: var(--s10) var(--s9);
   display: grid; align-content: center;
-  border-left: 1px solid var(--c-border);
   position: relative;
-  transition: opacity 400ms var(--ease);
-  opacity: 0.45;
+  transition: opacity 500ms var(--ease), transform 600ms var(--ease);
+  opacity: 0.35;
+  transform: translateY(8px);
 }
-.finishes-panel.active { opacity: 1; }
+.finishes-panel.active {
+  opacity: 1;
+  transform: translateY(0);
+}
 .finishes-panel .num {
-  font-family: var(--f-body);
-  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--f-heading);
+  font-size: 14px; letter-spacing: 0.08em;
   color: var(--c-muted);
-  margin-bottom: var(--s3);
+  margin-bottom: var(--s4);
 }
 .finishes-panel .eyebrow { display: block; margin-bottom: var(--s3); }
 .finishes-panel h3 {
   font-family: var(--f-display);
-  font-size: clamp(36px, 4.6vw, 56px);
-  font-weight: 400; line-height: 1.05;
+  font-size: clamp(38px, 4.8vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
-.finishes-panel p { margin-top: var(--s5); font-size: 17px; max-width: 480px; }
-.finishes-panel .btn { margin-top: var(--s7); justify-self: start; }
+.finishes-panel p {
+  margin-top: var(--s5);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 480px;
+}
+.finishes-panel .btn-tertiary { margin-top: var(--s7); justify-self: start; }
+
+/* Subtle separator line between panels — only on desktop */
+.finishes-panel + .finishes-panel { border-top: 1px solid rgba(47,46,46,0.08); }
 
 @media (max-width: 1024px) {
+  .finishes-head { padding: var(--s8) var(--s5) var(--s7); }
   .finishes-grid { grid-template-columns: 1fr; }
-  .finishes-stage { position: static; height: 60vh; }
-  .finishes-stage-inner { inset: 0; }
+  .finishes-stage {
+    position: static;
+    height: 70vh;
+    margin: 0 var(--s5);
+  }
+  .finishes-progress { display: none; }
   .finishes-panel {
     min-height: 0;
     padding: var(--s8) var(--s5);
     opacity: 1;
-    border-left: none;
+    transform: none;
   }
+  .finishes-panel + .finishes-panel { border-top: 1px solid rgba(47,46,46,0.08); }
+}
+@media (max-width: 600px) {
+  .finishes-stage { height: 60vh; margin: 0; }
 }
 
 /* ============================================================
@@ -1517,6 +1611,12 @@ p { color: var(--c-text); }
         </div>
         <h3>Three-door sideboard, distressed finish</h3>
         <p class="price">$2,840</p>
+        <div class="product-variants" aria-label="Available finishes">
+          <span class="swatch swatch-distressed selected" title="Distressed Black" aria-label="Distressed Black"></span>
+          <span class="swatch swatch-aged" title="Aged Brown" aria-label="Aged Brown"></span>
+          <span class="swatch swatch-natural" title="Natural" aria-label="Natural"></span>
+          <span class="swatch-more">3 finishes</span>
+        </div>
       </div>
       <div class="product">
         <div class="product-image">
@@ -1525,6 +1625,11 @@ p { color: var(--c-text); }
         </div>
         <h3>Reclaimed wood sideboard</h3>
         <p class="price">$3,200</p>
+        <div class="product-variants" aria-label="Available finishes">
+          <span class="swatch swatch-aged selected" title="Aged Brown" aria-label="Aged Brown"></span>
+          <span class="swatch swatch-walnut" title="Walnut" aria-label="Walnut"></span>
+          <span class="swatch-more">2 finishes</span>
+        </div>
       </div>
       <div class="product">
         <div class="product-image">
@@ -1534,6 +1639,11 @@ p { color: var(--c-text); }
         </div>
         <h3>Vintage low stool</h3>
         <p class="price">$220</p>
+        <div class="product-variants" aria-label="Available finishes">
+          <span class="swatch swatch-honey selected" title="Honey" aria-label="Honey"></span>
+          <span class="swatch swatch-aged" title="Aged" aria-label="Aged"></span>
+          <span class="swatch-more">One of a kind</span>
+        </div>
       </div>
       <div class="product">
         <div class="product-image">
@@ -1542,6 +1652,11 @@ p { color: var(--c-text); }
         </div>
         <h3>Folding wood wall screen</h3>
         <p class="price">$185</p>
+        <div class="product-variants" aria-label="Available finishes">
+          <span class="swatch swatch-natural selected" title="Natural" aria-label="Natural"></span>
+          <span class="swatch swatch-aged" title="Aged" aria-label="Aged"></span>
+          <span class="swatch-more">2 finishes</span>
+        </div>
       </div>
       <div class="product">
         <div class="product-image">
@@ -1651,6 +1766,11 @@ p { color: var(--c-text); }
         <div class="finishes-stage-img" data-panel="2">
           <img src="https://6bhvnp-y5.myshopify.com/cdn/shop/files/VintageFrenchWovenChairs-Setof4_2.png" alt="Set of vintage French woven chairs" loading="lazy" />
         </div>
+      </div>
+      <div class="finishes-progress" aria-hidden="true">
+        <span class="active" data-panel="0"></span>
+        <span data-panel="1"></span>
+        <span data-panel="2"></span>
       </div>
     </div>
     <!-- Stacked text panels -->
@@ -2075,10 +2195,12 @@ document.addEventListener('keydown', (e) => {
 (function setupFinishes() {
   const panels = document.querySelectorAll('.finishes-panel');
   const stages = document.querySelectorAll('.finishes-stage-img');
+  const dots   = document.querySelectorAll('.finishes-progress span');
   if (!panels.length || !stages.length) return;
   const setActive = (idx) => {
     panels.forEach(p => p.classList.toggle('active', Number(p.dataset.panel) === idx));
     stages.forEach(s => s.classList.toggle('active', Number(s.dataset.panel) === idx));
+    dots.forEach(d   => d.classList.toggle('active', Number(d.dataset.panel) === idx));
   };
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
