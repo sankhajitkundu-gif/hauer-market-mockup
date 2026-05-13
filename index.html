@@ -177,35 +177,26 @@ p { color: var(--c-text); }
 .header.over-hero .icon-btn:hover { background: rgba(255,255,255,.15); }
 .header.over-hero .cart-badge { background: #fff; color: var(--c-dark); }
 
-/* When the mega menu is open (hover or tap) the header forces opaque so the dropdown reads cleanly.
-   Modern browsers use :has(); .mega-open is a JS-toggled fallback class for older browsers and touch. */
-.header.over-hero:has(.has-mega:hover),
+/* When the mega menu is open, force the header opaque so the dropdown reads cleanly.
+   Driven entirely by the .mega-open class (toggled by JS) — no more :hover dependency. */
 .header.over-hero.mega-open {
   background: var(--c-bg);
   border-bottom-color: var(--c-border);
 }
-.header.over-hero:has(.has-mega:hover) .announce,
 .header.over-hero.mega-open .announce {
   background: var(--c-cream);
   color: var(--c-dark);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.header.over-hero:has(.has-mega:hover) .nav a,
-.header.over-hero:has(.has-mega:hover) .signin-label,
-.header.over-hero:has(.has-mega:hover) .logo,
 .header.over-hero.mega-open .nav a,
 .header.over-hero.mega-open .signin-label,
 .header.over-hero.mega-open .logo {
   color: var(--c-dark);
 }
-.header.over-hero:has(.has-mega:hover) .logo-tag,
 .header.over-hero.mega-open .logo-tag { color: var(--c-muted); }
-.header.over-hero:has(.has-mega:hover) .icon-btn,
 .header.over-hero.mega-open .icon-btn { color: var(--c-dark); }
-.header.over-hero:has(.has-mega:hover) .icon-btn svg,
 .header.over-hero.mega-open .icon-btn svg { color: var(--c-dark); }
-.header.over-hero:has(.has-mega:hover) .cart-badge,
 .header.over-hero.mega-open .cart-badge { background: var(--c-dark); color: #fff; }
 
 /* Hero spans full viewport width and slides under the fixed header */
@@ -397,8 +388,9 @@ p { color: var(--c-text); }
   max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
 }
-/* Open state — keep open on hover of either the trigger OR the panel */
-.mega.open, .has-mega:hover .mega, .mega:hover { display: block; }
+/* Open state — controlled purely by JS via the .open class.
+   Hover no longer auto-opens or auto-closes — clicks (or scripted hover-to-open) do. */
+.mega.open { display: block; }
 /* Bridge: extend the trigger's hover hit-area downward so cursor can travel into the panel without losing hover */
 .has-mega::after {
   content: "";
@@ -2233,58 +2225,88 @@ document.addEventListener('keydown', (e) => {
 })();
 
 /* ============================================================
-   MEGA MENU — touch + :has() fallback
-   On touch devices, hover doesn't fire — tap to open / outside-tap to close.
-   On older browsers without :has() support, manually toggle a header class.
+   MEGA MENU — click-toggle (primary) + optional desktop hover-to-open
+   Behaviour:
+     - Click Shop  → toggles open/closed (works on every device)
+     - Desktop mouse hover Shop → opens after 120ms delay (cancellable)
+     - Mouse leave → DOES NOT auto-close (avoids the "menu vanishes" frustration)
+     - Click outside the trigger or panel → closes
+     - Click any link inside the panel → closes (lets navigation feel snappy)
+     - Escape → closes
    ============================================================ */
 (function setupMegaMenu() {
   const hasMega = document.querySelector('.has-mega');
   const trigger = hasMega?.querySelector('.mega-trigger');
-  const mega = hasMega?.querySelector('.mega');
-  const header = document.querySelector('.header');
+  const mega    = hasMega?.querySelector('.mega');
+  const header  = document.querySelector('.header');
   if (!hasMega || !trigger || !mega || !header) return;
 
-  // Detect touch capability
-  const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-  // Detect :has() support
-  const hasSelectorSupport = (() => {
-    try { document.querySelector(':has(*)'); return true; }
-    catch (e) { return false; }
-  })();
+  let isOpen = false;
+  let hoverTimer = null;
 
-  const openMega = () => {
+  const open = () => {
+    isOpen = true;
     mega.classList.add('open');
-    trigger.setAttribute('aria-expanded', 'true');
     header.classList.add('mega-open');
+    trigger.setAttribute('aria-expanded', 'true');
   };
-  const closeMega = () => {
+  const close = () => {
+    isOpen = false;
     mega.classList.remove('open');
-    trigger.setAttribute('aria-expanded', 'false');
     header.classList.remove('mega-open');
+    trigger.setAttribute('aria-expanded', 'false');
   };
+  const toggle = () => (isOpen ? close() : open());
 
-  // Tap-to-open on touch devices
-  if (isTouch) {
-    trigger.addEventListener('click', (e) => {
+  // Initial ARIA state
+  trigger.setAttribute('role', 'button');
+  trigger.setAttribute('aria-haspopup', 'true');
+  trigger.setAttribute('aria-expanded', 'false');
+  if (!trigger.hasAttribute('tabindex')) trigger.setAttribute('tabindex', '0');
+
+  // Click toggles — works everywhere
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
+  });
+
+  // Keyboard: Enter or Space activates
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (mega.classList.contains('open')) closeMega(); else openMega();
+      toggle();
+    }
+  });
+
+  // Desktop mouse: gentle hover-to-open with a 120ms delay (avoids opening on accidental flyby)
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isFinePointer) {
+    trigger.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { if (!isOpen) open(); }, 120);
     });
-    document.addEventListener('click', (e) => {
-      if (!hasMega.contains(e.target) && !mega.contains(e.target)) closeMega();
-    });
+    trigger.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+    // No mouseleave-to-close — menu only closes on click outside or Escape
   }
 
-  // :has() fallback — manually toggle header.mega-open on hover
-  if (!hasSelectorSupport && !isTouch) {
-    hasMega.addEventListener('mouseenter', () => header.classList.add('mega-open'));
-    hasMega.addEventListener('mouseleave', () => header.classList.remove('mega-open'));
-    mega.addEventListener('mouseenter', () => header.classList.add('mega-open'));
-    mega.addEventListener('mouseleave', () => header.classList.remove('mega-open'));
-  }
+  // Click outside the trigger or panel → close
+  document.addEventListener('click', (e) => {
+    if (!isOpen) return;
+    if (hasMega.contains(e.target)) return;
+    if (mega.contains(e.target))    return;
+    close();
+  });
 
-  // Always close on Escape
+  // Clicking a category link inside the panel → close (so the link navigation feels resolved)
+  mega.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (link) close();
+  });
+
+  // Escape closes
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMega();
+    if (e.key === 'Escape' && isOpen) close();
   });
 })();
 
